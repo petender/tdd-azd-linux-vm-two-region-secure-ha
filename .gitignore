@@ -1,0 +1,9 @@
+.azure/
+**/bin/
+**/obj/
+**/publish/
+.env
+**/.env
+applogs/
+*.zip
+infra/main.json

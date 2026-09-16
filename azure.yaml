@@ -1,0 +1,6 @@
+name: tdd-azd-linux-vm-two-region-secure-ha
+metadata:
+  template: tddazd-linux-vm-two-region-secure-ha@1.0.0
+infra:
+  provider: bicep
+  path: ./infra
