@@ -11,7 +11,6 @@ param primaryLocation string = 'eastus2'
 param secondaryLocation string = 'westus3'
 
 @description('SSH public key used through the private Azure Bastion path.')
-@secure()
 @minLength(80)
 param sshPublicKey string
 
@@ -23,7 +22,7 @@ param principalId string = ''
 param instanceCountPerRegion int = 2
 
 @description('Virtual machine SKU deployed in each region.')
-param vmSku string = 'Standard_D2ls_v7'
+param vmSku string = 'Standard_D2s_v5'
 
 var projectName = 'lvm2ha'
 var uniqueSuffix = uniqueString(resourceGroup().id)
