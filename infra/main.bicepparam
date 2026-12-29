@@ -6,4 +6,4 @@ param secondaryLocation = readEnvironmentVariable('AZURE_SECONDARY_LOCATION', 'w
 param principalId = readEnvironmentVariable('AZURE_PRINCIPAL_ID', '')
 param sshPublicKey = readEnvironmentVariable('AZURE_SSH_PUBLIC_KEY', '')
 param instanceCountPerRegion = 2
-param vmSku = 'Standard_D2ls_v7'
+param vmSku = 'Standard_D2s_v5'

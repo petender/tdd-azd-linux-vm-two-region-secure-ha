@@ -41,7 +41,6 @@ param dataCollectionRuleResourceId string
 param logAnalyticsWorkspaceResourceId string
 
 @description('SSH public key for private administration through Azure Bastion.')
-@secure()
 param sshPublicKey string
 
 @description('Resource tags applied to supported resources.')
@@ -52,7 +51,7 @@ param tags object
 param instanceCount int = 2
 
 @description('Virtual machine SKU used by the regional scale set.')
-param vmSku string = 'Standard_D2ls_v7'
+param vmSku string = 'Standard_D2s_v5'
 
 var nsgName = 'nsg-${projectName}-${regionCode}-${environment}'
 var routeTableName = 'rt-${projectName}-${regionCode}-${environment}'
@@ -439,7 +438,7 @@ module vmScaleSet 'br/public:avm/res/compute/virtual-machine-scale-set:0.11.1' =
       2
       3
     ]
-    zoneBalance: false
+    zoneBalance: true
     singlePlacementGroup: false
     overprovision: false
     upgradePolicyMode: 'Automatic'
@@ -462,7 +461,9 @@ module vmScaleSet 'br/public:avm/res/compute/virtual-machine-scale-set:0.11.1' =
         storageAccountType: 'StandardSSD_LRS'
       }
     }
+#disable-next-line use-secure-value-for-secure-inputs
     adminUsername: 'azureuser'
+#disable-next-line use-secure-value-for-secure-inputs
     adminPassword: uniqueString(resourceGroup().id, vmScaleSetName, 'password-disabled')
     disablePasswordAuthentication: true
     publicKeys: [
@@ -551,7 +552,7 @@ resource azureMonitorAgent 'Microsoft.Compute/virtualMachineScaleSets/extensions
   ]
 }
 
-resource dataCollectionRuleAssociation 'Microsoft.Insights/dataCollectionRuleAssociations@2023-01-01' = {
+resource dataCollectionRuleAssociation 'Microsoft.Insights/dataCollectionRuleAssociations@2024-03-11' = {
   name: 'assoc-${vmScaleSetName}'
   scope: vmScaleSetExisting
   properties: {
